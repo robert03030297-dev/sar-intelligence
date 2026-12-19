@@ -15,7 +15,7 @@ figure{margin:0}.imagery{background:#101d2b;border:1px solid var(--line);border-
 /* Replay of the project-provided detections, registered to the original SAR image. */
 .image-wrap{aspect-ratio:2048/1086}.image-wrap img{width:100%;height:100%;aspect-ratio:auto;object-fit:fill;max-height:none!important}
 .target-layer{position:absolute;inset:0;pointer-events:none;z-index:2}
-.target-mark{position:absolute;left:var(--x);top:var(--y);display:block;width:clamp(9px,1vw,15px);height:clamp(9px,1vw,15px);border:1.8px solid #75e783;border-radius:50%;color:#a8ffa9;box-shadow:0 0 6px #42e96b66;transform:translate(-50%,-50%) scale(1);opacity:1;transition:opacity .28s ease,transform .32s cubic-bezier(.2,.75,.3,1.4)}
+.target-mark{position:absolute;left:var(--x);top:var(--y);display:block;width:clamp(9px,1vw,15px);height:clamp(9px,1vw,15px);border:1.8px solid #75e783;border-radius:50%;color:#a8ffa9;box-shadow:0 0 6px #42e96b66;transform:translate(-50%,-50%) scale(1);opacity:1;transition:opacity .186667s ease,transform .213333s cubic-bezier(.2,.75,.3,1.4)}
 .target-mark.amber{border-color:#f3cc52;color:#ffe18b;box-shadow:0 0 6px #e7b93c66}
 .target-mark>span{position:absolute;left:calc(100% + 3px);top:-3px;font:700 9px/1 system-ui,sans-serif;text-shadow:0 1px 3px #000,0 0 3px #000}
 .replay-ready .target-mark:not(.visible){opacity:0;transform:translate(-50%,-50%) scale(.55)}
@@ -43,7 +43,7 @@ figure{margin:0}.imagery{background:#101d2b;border:1px solid var(--line);border-
 (function(){
   const area=document.getElementById('detectionReplay'),img=document.getElementById('rawSar'),marks=Array.from(area.querySelectorAll('.target-mark')),reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   let elapsed=0,last=null,shown=-1;
-  const total=marks.length,initial=1100,step=430,hold=2600,reset=800,finish=initial+(total-1)*step,period=finish+hold+reset;
+  const total=marks.length,initial=1100/1.5,step=430/1.5,hold=2600/1.5,reset=800/1.5,finish=initial+(total-1)*step,period=finish+hold+reset;
   function render(n){if(n===shown)return;shown=n;marks.forEach((mark,i)=>mark.classList.toggle('visible',i<n));}
   function draw(now){if(last!==null)elapsed=(elapsed+Math.min(now-last,100))%period;last=now;const n=elapsed>=finish+hold?0:Math.min(total,Math.max(0,Math.floor((elapsed-initial)/step)+1));render(n);requestAnimationFrame(draw);}
   function start(){area.classList.add('replay-ready');if(reduce.matches){render(total);}else{render(0);requestAnimationFrame(draw);}}
