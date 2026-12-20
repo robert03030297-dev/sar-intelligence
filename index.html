@@ -74,6 +74,14 @@ h1.animated-headline{font-size:clamp(25px,4.4vw,76px);font-size:clamp(22px,11.6c
 .arteries-showcase h2 span+span{color:var(--accent)}
 @media(max-width:600px){.arteries-showcase h2{font-size:clamp(28px,6.7vw,42px)}}
 
+
+/* Match the sticky Home navigation to the visible panel. */
+header{transition:background-color .24s ease,color .24s ease,border-color .24s ease}
+header .links,header .brand{transition:color .24s ease}
+header.home-light{background:#fff;color:#101820;border-bottom-color:#e3e8ea;color-scheme:light}
+header.home-light .links{color:#101820}
+header.home-light .links a:hover,header.home-light .links a[aria-current]{color:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -199,5 +207,26 @@ h1.animated-headline{font-size:clamp(25px,4.4vw,76px);font-size:clamp(22px,11.6c
  }},{threshold:[0,.2,.55]}).observe(panel);
 })();
 </script>
+
+<script>
+(function(){
+ const header=document.querySelector('header'),light=document.querySelector('.arteries-showcase');
+ if(!header||!light)return;
+ let queued=false;
+ function apply(){
+   queued=false;
+   const line=header.getBoundingClientRect().bottom+2;
+   const rect=light.getBoundingClientRect();
+   header.classList.toggle('home-light',rect.top<=line&&rect.bottom>line);
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(apply);}}
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('pageshow',schedule);
+ window.addEventListener('load',schedule,{once:true});
+ apply();
+})();
+</script>
+
 </body>
 </html>
