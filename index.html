@@ -24,7 +24,7 @@ figure{margin:0}.imagery{background:#101d2b;border:1px solid var(--line);border-
 @media(max-width:600px){.target-mark>span{font-size:8px}}
 
 
-/* Sequential three-line typing, followed by readable looping highlights. */
+/* Sequential three-line typing with a clean reset and no ghost text. */
 .intro{container-type:inline-size;min-width:0}
 h1.animated-headline{font-size:clamp(25px,4.4vw,76px);font-size:clamp(22px,11.6cqi,86px);line-height:1.06;letter-spacing:-.06em}
 .animated-headline .headline-row{display:block;overflow:hidden;white-space:nowrap;color:var(--ink)}
@@ -32,7 +32,7 @@ h1.animated-headline{font-size:clamp(25px,4.4vw,76px);font-size:clamp(22px,11.6c
 .animated-headline .headline-text{display:block;color:inherit;padding:.045em 0 .075em}
 .animated-headline .headline-char{color:inherit;animation:headlineType 1ms linear both;animation-delay:calc(150ms + var(--char)*66ms)}
 @keyframes headlineType{from{opacity:0}to{opacity:1}}
-.animated-headline.replaying .headline-char{animation:none;opacity:.48;transition:opacity .22s ease}
+.animated-headline.replaying .headline-char{animation:none;opacity:0;transition:none}
 .animated-headline.replaying .headline-char.lit{opacity:1}
 @media(prefers-reduced-motion:reduce){.animated-headline .headline-char{animation:none!important;opacity:1}}
 
